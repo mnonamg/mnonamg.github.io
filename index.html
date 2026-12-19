@@ -1,0 +1,1001 @@
+﻿<!DOCTYPE html>
+<html lang="ms">
+<head>
+<link rel="icon" href="assets/logo.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M.nonamg — Studio Digital</title>
+<meta name="description" content="M.nonamg — identiti jenama kreatif dan studio digital independen oleh Muhammad Aqil. Never dream but success for it.">
+<meta name="theme-color" content="#0B0F1A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F1A; --bg2:#10182A; --ink:#EEF3FB; --muted:#9AA8C2;
+  --accent:#5EEBFF; --accent2:#8B7CFF; --line:rgba(94,235,255,.22);
+  --panel:rgba(14,20,36,.72); --glow:rgba(94,235,255,.35);
+  --display:"Sora",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#F3F7FD; --bg2:#E7EEF9; --ink:#13213A; --muted:#55657F;
+    --accent:#1E63E9; --accent2:#6D4DE3; --line:rgba(30,99,233,.2);
+    --panel:rgba(255,255,255,.78); --glow:rgba(30,99,233,.18);
+    color-scheme:light;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+  /* NAV */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 22px;background:linear-gradient(to bottom,rgba(11,15,26,.72),transparent);backdrop-filter:blur(10px)}
+  @media(prefers-color-scheme:light){.nav{background:linear-gradient(to bottom,rgba(243,247,253,.85),transparent)}}
+  .brand{display:flex;align-items:center;gap:10px;font:800 14px/1 var(--display);letter-spacing:.18em;text-decoration:none}
+  .brand img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 0 10px var(--glow))}
+  .nav-links{display:flex;gap:18px;align-items:center}
+  .nav-links a{font-size:13px;color:var(--muted);text-decoration:none;letter-spacing:.04em}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--accent);font:700 12px var(--display);cursor:pointer}
+  .nav-cta:hover{background:var(--accent);color:#06131A}
+  @media(max-width:720px){.nav-links a.hide-m{display:none}}
+
+  /* HERO / PALA */
+  #hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, color-mix(in srgb,var(--accent) 12%,transparent), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 70% 70%, color-mix(in srgb,var(--accent2) 14%,transparent), transparent 70%),
+    var(--bg)}
+  #holo-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  .hero-inner{position:relative;z-index:5;text-align:center;padding:120px 24px 80px;max-width:900px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 11px/1 var(--display);letter-spacing:.28em;color:var(--accent);text-transform:uppercase;margin-bottom:18px}
+  .eyebrow::before,.eyebrow::after{content:"";width:28px;height:1px;background:var(--accent);opacity:.7}
+  .hero-title{font:800 clamp(2.6rem,8vw,5.6rem)/0.95 var(--display);letter-spacing:-.03em;margin:0 0 10px;
+    background:linear-gradient(135deg,var(--ink) 30%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 30px rgba(94,235,255,.12))}
+  .hero-sub{font:600 clamp(1rem,2.4vw,1.35rem)/1.3 var(--display);color:var(--muted);margin:0 0 22px;letter-spacing:.02em}
+  .hero-motto{font-size:1rem;color:var(--ink);opacity:.86;margin:0 auto 28px;max-width:640px}
+  .hero-motto em{color:var(--accent);font-style:normal;font-weight:600}
+  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:14px;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink);font:700 14px var(--display);text-decoration:none;cursor:pointer;backdrop-filter:blur(8px);transition:.25s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#7CF3FF);color:#06222A;border-color:transparent}
+  @media(prefers-color-scheme:light){.btn.primary{color:#fff;background:linear-gradient(135deg,#1E63E9,#5A8BFF)}}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  .scroll-line{width:1px;height:42px;background:linear-gradient(to bottom,var(--accent),transparent);animation:drop 1.8s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top;opacity:0}40%{opacity:1}100%{transform:scaleY(1);transform-origin:top;opacity:0}}
+
+  /* SECTION GENERIC */
+  .section{padding:96px 24px;position:relative}
+  .wrap{max-width:1160px;margin:0 auto}
+  .tag{display:inline-block;font:700 11px/1 var(--display);letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+  .sec-title{font:800 clamp(1.9rem,4.8vw,3.4rem)/1.08 var(--display);letter-spacing:-.02em;margin:0 0 16px}
+  .sec-lead{color:var(--muted);max-width:760px;font-size:1.05rem;margin:0 0 26px}
+  /* ABOUT */
+  #about{background:linear-gradient(180deg,var(--bg) 0%, var(--bg2) 100%)}
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  .about-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px;backdrop-filter:blur(10px)}
+  .about-card p{margin:0 0 14px;color:var(--muted)}
+  .about-card p strong{color:var(--ink)}
+  .pillars{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .pill{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(94,235,255,.06);font:600 12px var(--body);color:var(--ink)}
+  .char-frame{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:420px}
+  .char-glow{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);width:min(420px,85%);height:60%;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 60%, color-mix(in srgb,var(--accent) 28%,transparent), transparent 70%);filter:blur(10px);z-index:0}
+  .char-frame img{position:relative;z-index:2;max-height:520px;width:auto;object-fit:contain;
+    filter:drop-shadow(0 18px 40px rgba(0,0,0,.45)) drop-shadow(0 0 24px var(--glow));animation:floatY 5.5s ease-in-out infinite}
+  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .char-caption{position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:3;font:700 11px var(--display);letter-spacing:.2em;color:var(--muted);text-transform:uppercase;background:var(--panel);padding:8px 14px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr}.char-frame{min-height:340px;order:-1}.char-frame img{max-height:400px}}
+
+  /* SEJARAH - HORIZONTAL */
+  #sejarah{padding:0;background:var(--bg);overflow:clip}
+  .sejarah-pin{height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;position:relative}
+  .sejarah-head{padding:0 24px;max-width:1160px;margin:0 auto 28px;width:100%}
+  .sejarah-head .sec-lead{margin-bottom:0}
+  .h-track-outer{overflow:hidden;width:100%}
+  .h-track{display:flex;gap:28px;padding:10px max(24px, calc((100vw - 1160px)/2 + 24px)) 30px;width:max-content;will-change:transform}
+  .h-card{width:min(420px,78vw);flex:0 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px 28px 30px;backdrop-filter:blur(10px);position:relative}
+  .h-card .phase{font:800 12px var(--display);letter-spacing:.18em;color:var(--accent);text-transform:uppercase;margin-bottom:10px;display:block}
+  .h-card h3{font:800 1.45rem/1.2 var(--display);margin:0 0 12px}
+  .h-card p{margin:0 0 10px;color:var(--muted);font-size:.98rem}
+  .h-card ul{margin:10px 0 0;padding-left:18px;color:var(--muted)}
+  .h-card li{margin:6px 0}
+  .h-num{position:absolute;top:18px;right:22px;font:800 3.2rem/1 var(--display);color:var(--accent);opacity:.1}
+  .h-progress{max-width:1160px;margin:18px auto 0;padding:0 24px;width:100%;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}
+  .h-bar{flex:1;height:3px;background:var(--line);border-radius:9px;overflow:hidden}
+  .h-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:9px}
+  /* fallback when JS off / reduced motion: allow native horizontal scroll */
+  .native-scroll .h-track-outer{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .native-scroll .h-track{transform:none !important}
+  .native-scroll .h-card{scroll-snap-align:start}
+  .native-scroll .sejarah-pin{height:auto;padding:90px 0}
+
+  /* TRANSITION CAHAYA */
+  #transition{position:relative;height:70vh;min-height:420px;display:grid;place-items:center;overflow:hidden;background:var(--bg)}
+  .light-burst{position:absolute;inset:0;background:
+    radial-gradient(ellipse 10% 80% at 50% 50%, rgba(255,255,255,.98), rgba(180,240,255,.8) 20%, rgba(94,235,255,.28) 40%, transparent 70%),
+    radial-gradient(ellipse 70% 22% at 50% 50%, rgba(255,255,255,.65), transparent 60%);
+    opacity:0;transform:scaleX(0.2) scaleY(0.6);transition:opacity .2s;pointer-events:none}
+  #transition.lit .light-burst{opacity:1;animation:burst 1.6s ease-out forwards}
+  @keyframes burst{0%{opacity:0;transform:scaleX(0.05) scaleY(0.4)}15%{opacity:1;transform:scaleX(1.4) scaleY(1)}55%{opacity:.75;transform:scaleX(2.6) scaleY(1.5)}100%{opacity:.22;transform:scaleX(3.2) scaleY(1.8)}}
+  .flash-overlay{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+  #transition.lit .flash-overlay{animation:flashbang .9s ease-out forwards}
+  @keyframes flashbang{0%{opacity:0}10%{opacity:.75}100%{opacity:0}}
+  .transition-text{position:relative;z-index:2;text-align:center;padding:24px}
+  .transition-text p{font:800 clamp(1.2rem,3.5vw,2.2rem)/1.3 var(--display);margin:0;color:var(--ink);opacity:.9}
+  .transition-text span{display:block;margin-top:10px;font:500 13px var(--body);color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+  /* APPS / ZOOM OUT GALLERY */
+  #apps{padding:100px 24px 110px;background:linear-gradient(180deg,#0a1220 0%, var(--bg) 40%, var(--bg2) 100%);overflow:hidden}
+  @media(prefers-color-scheme:light){#apps{background:linear-gradient(180deg,#dfeaf8 0%, var(--bg) 40%, var(--bg2) 100%)}}
+  .apps-head{text-align:center;max-width:760px;margin:0 auto 44px}
+  .apps-head .sec-lead{margin-left:auto;margin-right:auto}
+  .apps-perspective{perspective:1400px}
+  .apps-grid{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:22px;max-width:1160px;margin:0 auto;
+    transform:perspective(1400px) scale(1.25) translateY(-20px) rotateY(180deg);opacity:0;filter:blur(8px) brightness(1.4);
+    transition:transform 1.2s cubic-bezier(.2,.8,.2,1), opacity .9s ease, filter 1s ease;transform-origin:center center;transform-style:preserve-3d}
+  #apps.in-view .apps-grid{transform:perspective(1400px) scale(1) translateY(0) rotateY(0deg);opacity:1;filter:blur(0) brightness(1)}
+  .app-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;backdrop-filter:blur(10px);display:flex;flex-direction:column;min-width:0;transition:.25s}
+  .app-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.2)}
+  .app-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+  .app-icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font:800 20px var(--display);color:#06131A;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 24px var(--glow);flex:0 0 auto}
+  .app-icon.green{background:linear-gradient(135deg,#5EF2A8,#2BC47A);color:#052316}
+  .app-icon.amber{background:linear-gradient(135deg,#FFD36A,#F59E2C);color:#2A1800}
+  .app-icon.violet{background:linear-gradient(135deg,#C4B5FD,#7C6CFF);color:#1A1038}
+  .app-icon.rose{background:linear-gradient(135deg,#FF9EC0,#E86A95);color:#2A0816}
+  .app-badge{font:700 10px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .app-card h3{font:800 1.3rem/1.2 var(--display);margin:0 0 8px}
+  .app-card p{margin:0 0 16px;color:var(--muted);font-size:.94rem;flex:1}
+  .app-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+  .app-link{display:inline-flex;align-items:center;padding:9px 14px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font:700 12px var(--display);color:var(--ink);background:transparent}
+  .app-link:hover{border-color:var(--accent);color:var(--accent)}
+  .app-link.primary{background:rgba(94,235,255,.1);color:var(--accent);border-color:rgba(94,235,255,.28)}
+  @media(max-width:1000px){.apps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){.apps-grid{grid-template-columns:1fr}}
+
+  /* GAME */
+  #game{padding:100px 24px 110px;background:var(--bg);border-top:1px solid var(--line)}
+  .game-wrap{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+  .game-info .sec-lead{margin-bottom:20px}
+  .game-features{display:grid;gap:12px;margin:20px 0 24px}
+  .gf{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+  .gf-ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(94,235,255,.1);color:var(--accent);font-size:18px;flex:0 0 auto}
+  .gf h4{margin:0 0 4px;font:700 14px var(--display)}
+  .gf p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+  .game-stage{background:#05080F;border:1px solid var(--line);border-radius:24px;overflow:hidden;position:relative;min-height:520px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  @media(prefers-color-scheme:light){.game-stage{background:#0c1422}}
+  #gameCanvas{width:100%;height:520px;display:block}
+  #gameVideo{position:absolute;right:14px;bottom:14px;width:160px;height:120px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.2);transform:scaleX(-1);opacity:.85;display:none;background:#111}
+  .game-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;background:radial-gradient(ellipse at 50% 40%, rgba(20,35,60,.5), rgba(5,8,15,.85))}
+  .game-overlay h3{font:800 1.7rem/1.2 var(--display);margin:0;color:#EEF3FB}
+  .game-overlay p{margin:0;color:#9AA8C2;max-width:360px;font-size:14px}
+  .game-status{position:absolute;top:14px;left:14px;z-index:5;display:flex;gap:8px;flex-wrap:wrap}
+  .gs-pill{padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);color:#DCE8F8;font:700 11px var(--display);backdrop-filter:blur(6px)}
+  .gs-pill.on{border-color:rgba(94,235,255,.5);color:#7EF0FF;box-shadow:0 0 16px rgba(94,235,255,.18)}
+  .game-note{margin-top:14px;color:var(--muted);font-size:12px}
+  @media(max-width:980px){.game-wrap{grid-template-columns:1fr}.game-stage{min-height:420px}#gameCanvas{height:420px}}
+
+  /* FOOTER */
+  footer{padding:44px 24px 60px;border-top:1px solid var(--line);background:var(--bg2)}
+  .foot{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
+  .foot-brand{display:flex;align-items:center;gap:14px}
+  .foot-brand img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 0 12px var(--glow))}
+  .foot-brand h3{font:800 1.2rem var(--display);margin:0}
+  .foot-brand p{margin:4px 0 0;color:var(--muted);font-size:13px}
+  .foot-right{text-align:right;color:var(--muted);font-size:13px}
+  .foot-right a{color:var(--accent);text-decoration:none}
+  @media(max-width:700px){.foot-right{text-align:left}}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.show{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .scroll-line,.char-frame img{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    .apps-grid{opacity:1;transform:none;transition:none}
+  }
+
+  .pv-modal{
+  max-width:780px; width:92vw; padding:0;
+  border:1px solid var(--line); border-radius:22px;
+  background:var(--bg2); color:var(--ink);
+  box-shadow:0 24px 80px rgba(0,0,0,.55);
+}
+.pv-modal::backdrop{ background:rgba(5,8,15,.78); backdrop-filter:blur(6px); }
+.pv-head{
+  display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+  padding:18px 22px; border-bottom:1px solid var(--line);
+}
+.pv-badge{
+  display:inline-block; font:700 10px var(--display); letter-spacing:.12em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:4px;
+}
+.pv-head h3{ margin:0; font:800 1.4rem/1.2 var(--display); }
+.pv-body{ padding:18px 22px; display:grid; gap:14px; }
+.pv-media{
+  position:relative; border-radius:14px; overflow:hidden;
+  border:1px solid var(--line); background:#05080F; aspect-ratio:16/9;
+}
+#pvVideo{ width:100%; height:100%; object-fit:cover; display:block; }
+.pv-placeholder{
+  position:absolute; inset:0; display:grid; place-items:center;
+  color:var(--muted); font-size:13px; padding:16px; text-align:center;
+}
+.pv-desc{ margin:0; color:var(--muted); font-size:.96rem; line-height:1.6; }
+.pv-list{ margin:0; padding-left:18px; color:var(--ink); font-size:.92rem; display:grid; gap:6px; }
+.pv-foot{
+  display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;
+  padding:14px 22px 18px; border-top:1px solid var(--line);
+}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="#hero" aria-label="M.nonamg ke atas">
+      <img src="assets/logo.png" alt="Logo M.nonamg">
+      <span>M.NONAMG</span>
+    </a>
+    <div class="nav-links">
+      <a class="hide-m" href="#about">Tentang</a>
+      <a class="hide-m" href="#sejarah">Sejarah</a>
+      <a class="hide-m" href="#apps">Projek</a>
+      <button class="nav-cta" type="button" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">Test Game</button>
+    </div>
+  </nav>
+
+  <!-- HERO / PALA -->
+  <section id="hero">
+    <canvas id="holo-canvas" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <div class="eyebrow">Studio Digital Independen</div>
+      <p class="hero-sub"></p>
+      <h1 class="hero-title">M.nonamg</h1>
+      <p class="hero-motto">Identiti jenama kreatif &amp; studio digital oleh Muhammad Aqil.<br><em>"Never dream but success for it."</em></p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#sejarah">Lihat Perjalanan</a>
+        <a class="btn" href="#apps">Lihat Projek</a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Skrol</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- TENTANG + CHARACTER -->
+  <section id="about" class="section">
+    <div class="wrap about-grid">
+      <div class="about-copy reveal">
+        <span class="tag">Tentang M.nonamg</span>
+        <h2 class="sec-title">Bina yang ringan.<br>Jadikan ia bermakna.</h2>
+        <div class="about-card">
+          <p><strong>M.nonamg</strong> ialah identiti jenama kreatif dan studio digital independen yang memberi tumpuan kepada pembangunan perisian <em>offline-first</em>, rekaan antaramuka (UI/UX) moden, serta penerbitan karya kreatif.</p>
+          <p>Digerakkan oleh prinsip <strong>"Never dream but success for it"</strong>, setiap projek dibina dengan pendekatan yang ringan, praktikal, dan mesra pengguna — menggabungkan ketepatan teknikal dengan estetik digital.</p>
+          <div class="pillars">
+            <span class="pill">Offline-first</span>
+            <span class="pill">UI/UX Moden</span>
+            <span class="pill">AI Tempatan</span>
+            <span class="pill">Karya Kreatif</span>
+            <span class="pill">Praktikal &amp; Ringan</span>
+          </div>
+        </div>
+      </div>
+      <div class="char-frame reveal">
+        <div class="char-glow" aria-hidden="true"></div>
+        <img src="assets/character.png" alt="Karakter M.nonamg — maskot studio" loading="lazy">
+        <div class="char-caption">The Character / System</div>
+      </div>
+    </div>
+  </section>
+  <!-- SEJARAH (HORIZONTAL SCROLL) -->
+  <section id="sejarah" class="native-scroll">
+    <div class="sejarah-pin" id="sejarahPin">
+      <div class="sejarah-head">
+        <span class="tag">Perjalanan &amp; Evolusi</span>
+        <h2 class="sec-title">Sejarah terjadinya M.nonamg</h2>
+        <p class="sec-lead">Daripada ruang eksperimen kecil kepada studio digital yang menggabungkan perisian, AI, dan karya kreatif. Skrol untuk teruskan perjalanan.</p>
+      </div>
+      <div class="h-track-outer" id="hTrackOuter">
+        <div class="h-track" id="hTrack">
+          <article class="h-card">
+            <span class="h-num">01</span>
+            <span class="phase">Fasa Permulaan</span>
+            <h3>Pembentukan Identiti</h3>
+            <p>Bermula sebagai ruang eksperimen dalam pembangunan front-end dan rekaan antaramuka, nama <strong>M.nonamg</strong> (bersama alias kreatif <em>dong yoon / ㄷㅠ</em>) ditetapkan sebagai identiti rasmi untuk menyatukan semua karya teknikal dan kreatif di bawah satu bumbung.</p>
+          </article>
+          <article class="h-card">
+            <span class="h-num">02</span>
+            <span class="phase">Fasa Pembangunan</span>
+            <h3>Produk &amp; Kreatif</h3>
+            <p>Jenama ini berkembang melalui beberapa projek sebenar yang merangkumi utiliti harian dan produksi kreatif:</p>
+            <ul>
+              <li><strong>StudyPet</strong> — Aplikasi web jadual belajar interaktif.</li>
+              <li><strong>My Hub</strong> — Aplikasi desktop offline-first (Electron) untuk fail, media &amp; tugasan.</li>
+              <li><strong>M.N Lyric</strong> — Penulisan lirik asal &amp; produksi muzik/instrumental.</li>
+            </ul>
+          </article>
+          <article class="h-card">
+            <span class="h-num">03</span>
+            <span class="phase">Fasa Kejuruteraan</span>
+            <h3>Perisian &amp; AI</h3>
+            <p>Fokus diperluaskan kepada sistem yang lebih kompleks, berorientasikan automasi serta AI tempatan:</p>
+            <ul>
+              <li><strong>M.N Soploy</strong> — Pengimbas keselamatan pra-deployment (6-gate, REST API, CLI).</li>
+              <li><strong>M.N Jarvis</strong> — Pembantu AI peribadi dengan hologram 3D &amp; kawalan gerak.</li>
+              <li><strong>M.N Helpers</strong> — Carian &amp; pengurusan pengetahuan tempatan (local-first RAG).</li>
+            </ul>
+          </article>
+          <article class="h-card">
+            <span class="h-num">04</span>
+            <span class="phase">Fasa Kini</span>
+            <h3>M.nonamg Interactive Studio</h3>
+            <p>Hari ini, M.nonamg berfungsi sebagai portfolio interaktif dan hab projek yang mempamerkan gabungan kemahiran kejuruteraan perisian, rekaan antaramuka, AI tempatan, serta produksi kreatif.</p>
+            <p><strong>"Never dream but success for it."</strong></p>
+          </article>
+        </div>
+      </div>
+      <div class="h-progress">
+        <span>01</span>
+        <div class="h-bar"><div class="h-bar-fill" id="hBarFill"></div></div>
+        <span>04</span>
+        <span id="hHint" style="margin-left:auto;opacity:.8">Skrol / leret ke sisi &rarr;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSISI CAHAYA -->
+  <section id="transition" aria-label="Transisi">
+    <div class="light-burst" aria-hidden="true"></div>
+    <div class="flash-overlay" aria-hidden="true"></div>
+    <div class="transition-text reveal">
+      <p>Masuk ke dimensi projek.</p>
+      <span>Semua yang pernah dibina, satu tempat.</span>
+    </div>
+  </section>
+  <!-- APPS GALLERY (ZOOM OUT) -->
+  <section id="apps">
+    <div class="apps-head reveal">
+      <span class="tag">Projek &amp; Aplikasi</span>
+      <h2 class="sec-title">Semua yang M.nonamg pernah bina</h2>
+      <p class="sec-lead">Dari utiliti harian, alat keselamatan, pembantu AI, sampai karya kreatif. Tekan untuk buka atau muat turun.</p>
+    </div>
+
+   <div class="apps-perspective">
+  <div class="apps-grid" id="appsGrid">
+
+    <!-- 1. StudyPet -->
+    <article class="app-card">
+      <div class="app-top">
+        <div class="app-icon green">S</div>
+        <span class="app-badge">Web App</span>
+      </div>
+      <h3>StudyPet</h3>
+      <p>Aplikasi web jadual belajar harian yang interaktif untuk pelajar, dihoskan percuma di GitHub Pages.</p>
+      <div class="app-links">
+        <button class="app-link primary" type="button" data-project="studypet">Preview</button>
+        <a class="app-link" href="https://mnonamg.github.io/StudyPet" target="_blank" rel="noopener">Buka App</a>
+      </div>
+    </article>
+
+    <!-- 2. My Hub -->
+    <article class="app-card">
+      <div class="app-top">
+        <div class="app-icon violet">H</div>
+        <span class="app-badge">Desktop</span>
+      </div>
+      <h3>My Hub</h3>
+      <p>Pengurus fail, muzik, foto dan tugasan peribadi secara offline-first. Dibina dengan Electron untuk Windows.</p>
+      <div class="app-links">
+        <button class="app-link primary" type="button" data-project="myhub">Preview</button>
+        <a class="app-link" href="https://mnonamg.gumroad.com/l/my-hub" target="_blank" rel="noopener">Gumroad</a>
+      </div>
+    </article>
+
+    <!-- 3. Till 3000 -->
+    <article class="app-card">
+      <div class="app-top">
+        <div class="app-icon amber">T</div>
+        <span class="app-badge">Browser Game</span>
+      </div>
+      <h3>Till 3000</h3>
+      <p>Permainan pelayar interaktif dengan sistem checkpoint, upgrade, dan cabaran pantas. Akan datang di Poki.</p>
+      <div class="app-links">
+        <button class="app-link primary" type="button" data-project="till3000">Preview</button>
+        <a class="app-link" href="https://till-3000.netlify.app/" target="_blank" rel="noopener">Main (Netlify)</a>
+      </div>
+    </article>
+
+    <!-- 4. M.N Soploy -->
+    <article class="app-card">
+      <div class="app-top">
+        <div class="app-icon amber">S</div>
+        <span class="app-badge">Security Tool</span>
+      </div>
+      <h3>M.N Soploy</h3>
+      <p>Pengimbas keselamatan pra-deployment dengan aliran semakan 6-gate, REST API tempatan dan CLI PowerShell.</p>
+      <div class="app-links">
+        <button class="app-link primary" type="button" data-project="soploy">Preview</button>
+        <a class="app-link" href="https://github.com/mnonamg" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </article>
+
+    <!-- 5. M.N Jarvis -->
+    <article class="app-card">
+      <div class="app-top">
+        <div class="app-icon">J</div>
+        <span class="app-badge">AI Experiment</span>
+      </div>
+      <h3>M.N Jarvis</h3>
+      <p>Pembantu AI peribadi dalam pelayar dengan hologram 3D, kawalan gerak tangan, serta integrasi Groq + Ollama.</p>
+      <div class="app-links">
+        <button class="app-link primary" type="button" data-project="jarvis">Preview</button>
+        <a class="app-link" href="https://github.com/mnonamg" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </article>
+
+    <!-- 6. M.N Helpers -->
+    <article class="app-card">
+      <div class="app-top">
+        <div class="app-icon violet">H</div>
+        <span class="app-badge">Local RAG</span>
+      </div>
+      <h3>M.N Helpers</h3>
+      <p>Aplikasi carian dan pengurusan pengetahuan tempatan (local-first RAG) tanpa bergantung kepada awan.</p>
+      <div class="app-links">
+        <button class="app-link primary" type="button" data-project="helpers">Preview</button>
+        <a class="app-link" href="https://github.com/mnonamg" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </article>
+
+    <!-- 7. M.N Lyric -->
+    <article class="app-card">
+      <div class="app-top">
+        <div class="app-icon rose">L</div>
+        <span class="app-badge">Creative</span>
+      </div>
+      <h3>M.N Lyric</h3>
+      <p>Cabang kreatif penulisan lirik asal (Bahasa Melayu &amp; Inggeris) serta produksi muzik dan instrumental.</p>
+      <div class="app-links">
+        <button class="app-link primary" type="button" data-project="lyric">Preview</button>
+        <a class="app-link" href="https://github.com/mnonamg" target="_blank" rel="noopener">Lihat Karya</a>
+      </div>
+    </article>
+
+  </div>
+</div>
+  </section>
+    <!-- GAME / FINGER TECH -->
+  <section id="game">
+    <div class="game-wrap">
+      <div class="game-info reveal">
+        <span class="tag">Eksperimen Interaktif</span>
+        <h2 class="sec-title">Gesture Arena: Buru Orb</h2>
+        <p class="sec-lead">60 saat. Tangkap orb dengan jari kau, letupkan dengan api, dan jangan sentuh bom. Dikawal sepenuhnya dengan tangan dan muka melalui kamera pelayar (tak dirakam, tak dihantar keluar).</p>
+
+        <div class="orb-legend" aria-label="Jenis orb">
+          <span><i class="o-cyan"></i>Orb biru +10</span>
+          <span><i class="o-gold"></i>Orb emas +50</span>
+          <span><i class="o-bomb"></i>Bom, hilang 1 nyawa</span>
+        </div>
+
+        <div class="game-features">
+          <div class="gf">
+            <div class="gf-ico">&#9757;</div>
+            <div><h4>Hujung jari = Pemburu</h4><p>Sentuh orb dengan hujung jari telunjuk. Tangkap berturut-turut untuk naikkan kombo (sampai x8).</p></div>
+          </div>
+          <div class="gf">
+            <div class="gf-ico">&#9995;</div>
+            <div><h4>Tapak tangan buka = Letupan api</h4><p>Bakar semua orb dalam jarak tangan. Bom yang terkena api akan padam dengan selamat.</p></div>
+          </div>
+          <div class="gf">
+            <div class="gf-ico">&#9996;</div>
+            <div><h4>Peace sign = Kilat berantai</h4><p>Sambar sehingga 6 orb terdekat sekali gus. Ada cooldown setengah saat.</p></div>
+          </div>
+          <div class="gf">
+            <div class="gf-ico">&#128558;</div>
+            <div><h4>Mulut buka = Mod gelap</h4><p>Masa jadi perlahan dan skor x2, mata merah menyala. Guna tenaga gelap yang akan habis, lepas tu perlu cas semula.</p></div>
+          </div>
+        </div>
+
+        <div class="game-actions">
+          <button class="btn primary" id="startGameBtn" type="button" data-act="startCam">Main dengan kamera</button>
+          <button class="btn" id="startMouseBtn" type="button" data-act="startMouse">Main tanpa kamera</button>
+          <button class="btn" id="stopGameBtn" type="button" data-act="stop" style="display:none">Berhenti</button>
+        </div>
+        <div class="game-best">Rekod terbaik<b id="gameBest">0</b></div>
+        <p class="game-note"><span id="gameNote">Mod kamera perlukan kebenaran kamera dan HTTPS / localhost. Tanpa kamera: gerak tetikus, klik tahan = api, tahan <kbd>Space</kbd> = kilat, tahan <kbd>D</kbd> = mod gelap.</span>
+          <button class="linkish" id="muteBtn" type="button">Bunyi: ON</button></p>
+      </div>
+
+      <div class="game-stage reveal">
+        <div class="game-status" aria-live="off">
+          <span class="gs-pill" id="stScore">SKOR 0</span>
+          <span class="gs-pill" id="stCombo">KOMBO x1</span>
+          <span class="gs-pill" id="stLives">NYAWA 3</span>
+          <span class="gs-pill" id="stTime">MASA 60</span>
+          <span class="gs-pill" id="stMode">STANDBY</span>
+        </div>
+        <canvas id="gameCanvas" width="960" height="720" aria-label="Kawasan permainan Gesture Arena"></canvas>
+        <video id="gameVideo" playsinline autoplay muted></video>
+        <div class="game-overlay" id="gameOverlay"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="foot">
+      <div class="foot-brand">
+        <img src="assets/logo.png" alt="Logo M.nonamg">
+        <div>
+          <h3>M.nonamg</h3>
+          <p>Never dream but success for it.</p>
+        </div>
+      </div>
+      <div class="foot-right">
+        <div>Studio digital oleh <strong>Muhammad Aqil</strong></div>
+        <div style="margin-top:6px"><a href="https://github.com/mnonamg" target="_blank" rel="noopener">github.com/mnonamg</a></div>
+        <div style="margin-top:10px;opacity:.7">&copy; <span id="yr"></span> M.nonamg</div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="previewModal" class="pv-modal">
+  <div class="pv-head">
+    <div>
+      <span class="pv-badge" id="pvBadge">Kategori</span>
+      <h3 id="pvTitle">Nama Projek</h3>
+    </div>
+    <button id="pvClose" class="app-link" type="button" aria-label="Tutup">Tutup</button>
+  </div>
+  <div class="pv-body">
+    <div class="pv-media">
+      <video id="pvVideo" controls playsinline preload="metadata"></video>
+      <div id="pvNoVideo" class="pv-placeholder">Video demo akan ditambah tidak lama lagi.</div>
+    </div>
+    <p id="pvDesc" class="pv-desc"></p>
+    <ul id="pvFeatures" class="pv-list"></ul>
+  </div>
+  <div class="pv-foot" id="pvActions"></div>
+</dialog>
+
+<script>
+
+  const PROJECTS = {
+  studypet: {
+    badge: 'Web App • GitHub Pages',
+    title: 'StudyPet',
+    video: 'assets/preview-studypet.mp4',
+    desc: 'Aplikasi web jadual belajar harian yang interaktif dan ringan untuk membantu pelajar urus masa serta rutin ulang kaji terus dari pelayar.',
+    features: [
+      'Antaramuka bersih dan responsif (telefon & laptop)',
+      'Dihoskan percuma dan pantas melalui GitHub Pages',
+      'Tiada pemasangan diperlukan'
+    ],
+    links: [
+      { label: 'Buka StudyPet', url: 'https://mnonamg.github.io/StudyPet', primary: true }
+    ]
+  },
+  myhub: {
+    badge: 'Desktop App • RM4.99',
+    title: 'My Hub',
+    video: 'assets/preview-myhub.mp4',
+    desc: 'Ruang kerja desktop offline-first untuk Windows yang menyatukan pengurusan fail, muzik, foto dan tugasan peribadi dalam satu aplikasi ringan.',
+    features: [
+      'Offline-first tanpa yuran langganan awan',
+      'Pemasang Windows 64-bit (My Hub Setup.exe)',
+      'Dibina dengan Electron & rekaan dark-mode moden'
+    ],
+    links: [
+      { label: 'Beli / Muat Turun di Gumroad', url: 'https://mnonamg.gumroad.com/l/my-hub', primary: true }
+    ]
+  },
+  till3000: {
+    badge: 'Browser Game • Coming Soon on Poki',
+    title: 'Till 3000',
+    video: 'assets/preview-till3000.mp4',
+    desc: 'Permainan pelayar pantas dengan sistem checkpoint, upgrade, dan pelbagai cabaran. Versi web boleh terus dimainkan di Netlify sementara menunggu kelulusan rasmi di Poki.',
+    features: [
+      'Boleh terus dimainkan dalam pelayar tanpa muat turun',
+      'Menyokong paparan skrin komputer dan telefon',
+      'Versi rasmi Poki akan dikemas kini apabila diluluskan'
+    ],
+    links: [
+      { label: 'Main Sekarang (Netlify)', url: 'https://GANTI-LINK-NETLIFY-KAU.netlify.app', primary: true }
+      // Bila Poki dah lulus, tambah baris ni:
+      // ,{ label: 'Main di Poki', url: 'https://poki.com/en/g/till-3000', primary: true }
+    ]
+  },
+  soploy: {
+    badge: 'Security Tool • Desktop',
+    title: 'M.N Soploy',
+    video: 'assets/preview-soploy.mp4',
+    desc: 'Alat pengimbas keselamatan pra-deployment (SOP Deploy System) yang berjalan secara tempatan untuk semakan kod dan sistem sebelum pelancaran.',
+    features: [
+      'Aliran semakan keselamatan 6-gate',
+      'Dilengkapi REST API tempatan & CLI PowerShell',
+      'Fokus kepada privasi dan operasi offline-first'
+    ],
+    links: [
+      { label: 'Lihat di GitHub', url: 'https://github.com/mnonamg', primary: true }
+    ]
+  },
+  jarvis: {
+    badge: 'AI Experiment • Web',
+    title: 'M.N Jarvis',
+    video: 'assets/preview-jarvis.mp4',
+    desc: 'Pembantu AI peribadi dalam pelayar yang menggabungkan antaramuka hologram 3D, kawalan gerak tangan, serta model AI hibrid (Groq & Ollama).',
+    features: [
+      'Antaramuka hologram 3D interaktif',
+      'Kawalan gerak tangan melalui kamera pelayar',
+      'Sokongan AI tempatan Ollama (qwen2.5:3b) & awan Groq'
+    ],
+    links: [
+      { label: 'Lihat di GitHub', url: 'https://github.com/mnonamg', primary: true }
+    ]
+  },
+  helpers: {
+    badge: 'Local RAG • Knowledge Tool',
+    title: 'M.N Helpers',
+    video: 'assets/preview-helpers.mp4',
+    desc: 'Aplikasi carian dan pengurusan pengetahuan tempatan (local-first RAG) untuk capaian nota serta maklumat dengan pantas dan selamat.',
+    features: [
+      'Carian pintar berasaskan dokumen tempatan',
+      'Tidak bergantung sepenuhnya pada pelayan awan',
+      'Direka untuk kegunaan harian yang pantas'
+    ],
+    links: [
+      { label: 'Lihat di GitHub', url: 'https://github.com/mnonamg', primary: true }
+    ]
+  },
+  lyric: {
+    badge: 'Creative • Music & Lyrics',
+    title: 'M.N Lyric',
+    video: 'assets/preview-lyric.mp4',
+    desc: 'Cabang kreatif M.nonamg yang memfokuskan penulisan lirik asal dalam Bahasa Melayu & Inggeris serta produksi muzik dan instrumental.',
+    features: [
+      'Penulisan lirik asal (contoh: Not So Shy, Friend, Dont Down)',
+      'Gubahan instrumental & suntingan audio kreatif',
+      'Identiti visual dan audio di bawah jenama M.nonamg'
+    ],
+    links: [
+      { label: 'Lihat Karya', url: 'https://github.com/mnonamg', primary: true }
+    ]
+  }
+};
+
+const pvModal = document.getElementById('previewModal');
+const pvBadge = document.getElementById('pvBadge');
+const pvTitle = document.getElementById('pvTitle');
+const pvVideo = document.getElementById('pvVideo');
+const pvNoVideo = document.getElementById('pvNoVideo');
+const pvDesc = document.getElementById('pvDesc');
+const pvFeatures = document.getElementById('pvFeatures');
+const pvActions = document.getElementById('pvActions');
+
+function openPreview(key) {
+  const p = PROJECTS[key];
+  if (!p) return;
+  pvBadge.textContent = p.badge;
+  pvTitle.textContent = p.title;
+  pvDesc.textContent = p.desc;
+  pvFeatures.innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
+  pvActions.innerHTML = p.links
+    .map(l => `<a class="app-link${l.primary ? ' primary' : ''}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`)
+    .join('');
+
+  if (p.video) {
+    pvNoVideo.style.display = 'none';
+    pvVideo.style.display = 'block';
+    pvVideo.src = p.video;
+    pvVideo.onerror = () => {
+      pvVideo.style.display = 'none';
+      pvNoVideo.style.display = 'grid';
+    };
+  } else {
+    pvVideo.style.display = 'none';
+    pvNoVideo.style.display = 'grid';
+  }
+  pvModal.showModal();
+  if (p.video) pvVideo.play().catch(() => {});
+}
+
+function closePreview() {
+  pvVideo.pause();
+  pvVideo.removeAttribute('src');
+  pvModal.close();
+}
+
+document.querySelectorAll('[data-project]').forEach(btn => {
+  btn.addEventListener('click', () => openPreview(btn.dataset.project));
+});
+document.getElementById('pvClose').addEventListener('click', closePreview);
+pvModal.addEventListener('click', (e) => { if (e.target === pvModal) closePreview(); });
+pvModal.addEventListener('close', () => { pvVideo.pause(); pvVideo.removeAttribute('src'); });
+
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('yr').textContent = new Date().getFullYear();
+
+  /* =========================
+     HOLOGRAM LOGO (HERO CANVAS)
+     ========================= */
+  const hc = $('holo-canvas');
+  const hctx = hc.getContext('2d');
+  const logo = new Image();
+  logo.src = 'assets/logo.png';
+  let W=0,H=0,DPR=1, t0=0, logoReady=false;
+  const dots = [];
+  const MAX_DOTS = 2600;
+  const off = document.createElement('canvas');
+  const octx = off.getContext('2d', { willReadFrequently: true });
+
+  function resizeHero(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = hc.clientWidth; H = hc.clientHeight;
+    hc.width = Math.floor(W * DPR); hc.height = Math.floor(H * DPR);
+    hctx.setTransform(DPR,0,0,DPR,0,0);
+    buildDots();
+  }
+
+  let useImageFallback = false;
+  function buildDots(){
+    dots.length = 0;
+    useImageFallback = false;
+    if(!logoReady) return;
+    const size = Math.min(W, H) * 0.52;
+    const aspect = logo.width / logo.height || 1;
+    let dw = size, dh = size;
+    if(aspect > 1) dh = size / aspect; else dw = size * aspect;
+    const s = 240; // sample resolution
+    off.width = s; off.height = s;
+    octx.clearRect(0,0,s,s);
+    // fit logo into sample canvas
+    const ar = logo.width / logo.height;
+    let sw=s, sh=s, sx=0, sy=0;
+    if(ar > 1){ sh = s/ar; sy=(s-sh)/2; } else { sw = s*ar; sx=(s-sw)/2; }
+    octx.drawImage(logo, sx, sy, sw, sh);
+    let data;
+    try {
+      data = octx.getImageData(0,0,s,s).data;
+    } catch (e) {
+      // Canvas tainted (common when opened as file://). Fall back to direct image draw.
+      useImageFallback = true;
+      return;
+    }
+    const step = 3; // sample step
+    for(let y=0;y<s;y+=step){
+      for(let x=0;x<s;x+=step){
+        const i = (y*s + x)*4;
+        const a = data[i+3];
+        const r = data[i], g=data[i+1], b=data[i+2];
+        const bright = (r+g+b)/3;
+        // pick visible pixels (logo is dark-on-transparent, so use alpha; also catch bright edges)
+        if(a > 40){
+          const nx = (x / s - 0.5) * dw;
+          const ny = (y / s - 0.5) * dh;
+          const depth = (Math.random()-0.5) * 28;
+          dots.push({x:nx, y:ny, z:depth, a:a/255, b:bright});
+          if(dots.length > MAX_DOTS) break;
+        }
+      }
+      if(dots.length > MAX_DOTS) break;
+    }
+    if(dots.length === 0) useImageFallback = true;
+  }
+
+  function drawHero(ts){
+    if(!t0) t0 = ts;
+    const time = (ts - t0) / 1000;
+    hctx.clearRect(0,0,W,H);
+
+    // ambient background grid glow
+    const g = hctx.createRadialGradient(W*0.5,H*0.45, 10, W*0.5,H*0.45, Math.max(W,H)*0.45);
+    g.addColorStop(0,'rgba(94,235,255,0.08)');
+    g.addColorStop(1,'rgba(0,0,0,0)');
+    hctx.fillStyle = g; hctx.fillRect(0,0,W,H);
+
+    if(logoReady && (dots.length || useImageFallback)){
+      const cx = W*0.5;
+      const cy = H*0.42;
+      const floatY = Math.sin(time*0.9) * 10;
+      const scanY = ((time*60) % (H*0.7)) - H*0.35;
+
+      // glow behind logo
+      const glow = hctx.createRadialGradient(cx, cy+floatY, 10, cx, cy+floatY, Math.min(W,H)*0.28);
+      glow.addColorStop(0,'rgba(94,235,255,0.18)');
+      glow.addColorStop(0.5,'rgba(139,124,255,0.08)');
+      glow.addColorStop(1,'rgba(0,0,0,0)');
+      hctx.fillStyle = glow; hctx.fillRect(0,0,W,H);
+
+      if(useImageFallback){
+        // Fallback for file:// mode: draw the logo directly with hologram effects
+        const size = Math.min(W, H) * 0.52;
+        const aspect = logo.width / logo.height || 1;
+        let dw = size, dh = size;
+        if(aspect > 1) dh = size / aspect; else dw = size * aspect;
+        const sway = Math.sin(time*0.35) * 0.06;
+        const scaleX = 1 - Math.abs(Math.sin(time*0.35)) * 0.06;
+        hctx.save();
+        hctx.translate(cx, cy+floatY);
+        hctx.transform(scaleX, sway*0.15, 0, 1, 0, 0);
+        hctx.shadowColor = 'rgba(94,235,255,0.55)';
+        hctx.shadowBlur = 28;
+        hctx.globalAlpha = 0.92;
+        hctx.drawImage(logo, -dw/2, -dh/2, dw, dh);
+        hctx.globalCompositeOperation = 'screen';
+        hctx.globalAlpha = 0.18;
+        hctx.fillStyle = '#5EEBFF';
+        hctx.fillRect(-dw/2, -dh/2, dw, dh);
+        hctx.restore();
+
+        hctx.save();
+        hctx.globalCompositeOperation = 'screen';
+        const syf = cy + floatY + scanY;
+        const sgf = hctx.createLinearGradient(0, syf-35, 0, syf+35);
+        sgf.addColorStop(0,'rgba(94,235,255,0)');
+        sgf.addColorStop(0.5,'rgba(120,245,255,0.22)');
+        sgf.addColorStop(1,'rgba(94,235,255,0)');
+        hctx.fillStyle = sgf;
+        hctx.fillRect(cx - dw*0.6, syf-35, dw*1.2, 70);
+        hctx.restore();
+      } else {
+        const rot = Math.sin(time*0.35) * 0.28;
+        const tilt = Math.cos(time*0.27) * 0.08;
+        const cosR = Math.cos(rot), sinR = Math.sin(rot);
+        for(let i=0;i<dots.length;i++){
+          const p = dots[i];
+          const z = p.z;
+          const x3 = p.x * cosR - z * sinR;
+          const z2 = p.x * sinR + z * cosR;
+          const persp = 1 + z2 * 0.0015;
+          const px = cx + x3 * persp;
+          const py = cy + floatY + (p.y + p.y * tilt) * persp;
+          const dy = (py - (cy+floatY));
+          const scanDist = Math.abs(dy - scanY);
+          const scanBoost = scanDist < 28 ? (1 - scanDist/28) * 0.9 : 0;
+          const alpha = Math.min(1, (0.18 + p.a * 0.55 + scanBoost) * (0.75 + (z2+40)/120));
+          const rC = Math.floor(70 + scanBoost*120);
+          const gC = Math.floor(210 + scanBoost*45);
+          const bC = Math.floor(255);
+          hctx.fillStyle = `rgba(${rC},${gC},${bC},${alpha.toFixed(3)})`;
+          const s = (1.2 + scanBoost*1.2) * persp;
+          hctx.fillRect(px, py, s, s);
+        }
+        hctx.save();
+        hctx.globalCompositeOperation = 'screen';
+        const sy = cy + floatY + scanY;
+        const sg = hctx.createLinearGradient(0, sy-30, 0, sy+30);
+        sg.addColorStop(0,'rgba(94,235,255,0)');
+        sg.addColorStop(0.5,'rgba(120,245,255,0.18)');
+        sg.addColorStop(1,'rgba(94,235,255,0)');
+        hctx.fillStyle = sg;
+        hctx.fillRect(cx - Math.min(W,H)*0.3, sy-30, Math.min(W,H)*0.6, 60);
+        hctx.restore();
+        if(Math.random() > 0.96){
+          const gy = cy + floatY + (Math.random()-0.5)*Math.min(W,H)*0.35;
+          hctx.fillStyle = 'rgba(120,245,255,0.12)';
+          hctx.fillRect(cx - Math.min(W,H)*0.32, gy, Math.min(W,H)*0.64, 1+Math.random()*2);
+        }
+      }
+    } else {
+      // loading fallback: simple ring
+      hctx.strokeStyle = 'rgba(94,235,255,0.35)';
+      hctx.lineWidth = 2;
+      hctx.beginPath(); hctx.arc(W/2,H*0.42, 50, 0, Math.PI*2); hctx.stroke();
+    }
+
+    if(!reduce) requestAnimationFrame(drawHero);
+  }
+
+  logo.onload = () => { logoReady = true; resizeHero(); if(reduce){ drawHero(performance.now()); } };
+  logo.onerror = () => { logoReady = false; };
+  window.addEventListener('resize', () => { resizeHero(); if(reduce) drawHero(performance.now()); }, {passive:true});
+  // initial size (before image load too)
+  function initHero(){
+    resizeHero();
+    if(!reduce) requestAnimationFrame(drawHero);
+    else requestAnimationFrame(() => drawHero(performance.now()));
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHero); else initHero();
+
+  /* =========================
+     SCROLL REVEAL
+     ========================= */
+  const revealEls = Array.from(document.querySelectorAll('.reveal'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, {threshold: 0.12});
+  revealEls.forEach(el => io.observe(el));
+
+  /* =========================
+     HORIZONTAL SEJARAH (scroll-driven)
+     ========================= */
+  const sejarah = $('sejarah');
+  const pin = $('sejarahPin');
+  const track = $('hTrack');
+  const barFill = $('hBarFill');
+  const outer = $('hTrackOuter');
+
+  function setupSejarah(){
+    const isMobile = window.innerWidth < 900;
+    if(reduce || isMobile){
+      sejarah.classList.add('native-scroll');
+      sejarah.style.height = 'auto';
+      track.style.transform = 'none';
+      barFill.style.width = '100%';
+      return;
+    }
+    sejarah.classList.remove('native-scroll');
+    // compute scroll distance
+    const total = track.scrollWidth - outer.clientWidth;
+    const distance = Math.max(0, total);
+    // section height = viewport + horizontal distance
+    sejarah.style.height = (pin.offsetHeight + distance) + 'px';
+    pin.style.position = 'sticky';
+    pin.style.top = '0';
+    return distance;
+  }
+
+  let sejarahDistance = 0;
+  function onResizeSejarah(){
+    sejarah.style.height = 'auto';
+    pin.style.position = 'relative';
+    track.style.transform = 'none';
+    // reflow
+    requestAnimationFrame(() => { sejarahDistance = setupSejarah() || 0; onScrollSejarah(); });
+  }
+
+  function onScrollSejarah(){
+    if(sejarah.classList.contains('native-scroll')) return;
+    const rect = sejarah.getBoundingClientRect();
+    const scrollable = sejarah.offsetHeight - window.innerHeight;
+    if(scrollable <= 0){ track.style.transform='none'; barFill.style.width='100%'; return; }
+    const progressed = Math.min(Math.max(-rect.top, 0), scrollable);
+    const ratio = progressed / scrollable;
+    const maxX = track.scrollWidth - outer.clientWidth;
+    track.style.transform = `translateX(${-maxX * ratio}px)`;
+    barFill.style.width = (ratio * 100).toFixed(1) + '%';
+  }
+
+  window.addEventListener('resize', onResizeSejarah, {passive:true});
+  window.addEventListener('scroll', onScrollSejarah, {passive:true});
+  onResizeSejarah();
+
+  /* =========================
+     TRANSITION CAHAYA TRIGGER
+     ========================= */
+  const transition = $('transition');
+  const transIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) transition.classList.add('lit'); });
+  }, {threshold:0.35});
+  transIO.observe(transition);
+
+  /* =========================
+     APPS ZOOM-OUT REVEAL
+     ========================= */
+  const apps = $('apps');
+  const appsIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) apps.classList.add('in-view'); });
+  }, {threshold:0.15});
+  appsIO.observe(apps);
+
+
+})();
+</script>
+<script src="game.js"></script>
+</body>
+</html>
+
+
+

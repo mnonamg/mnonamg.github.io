@@ -451,7 +451,7 @@ button{font:inherit;color:inherit}
       <p>Teman Quran tempatan untuk cari ayat dan faham terjemahan, lengkap dengan fungsi Tadabbur AI. (Bukan sumber fatwa.)</p>
       <div class="app-links">
         <button class="app-link primary" type="button" data-project="helpers">Preview</button>
-        <a class="app-link" href="https://github.com/mnonamg" target="_blank" rel="noopener">GitHub</a>
+        <a class="app-link" href="downloads/MN-Helpers.apk" download="MN-Helpers.apk">Muat Turun APK</a>
       </div>
     </article>
 
@@ -653,7 +653,7 @@ button{font:inherit;color:inherit}
       'Direka untuk kegunaan harian yang pantas'
     ],
     links: [
-      { label: 'Lihat di GitHub', url: 'https://github.com/mnonamg', primary: true }
+      { label: 'Muat Turun APK', url: 'downloads/MN-Helpers.apk', primary: true, download: 'MN-Helpers.apk' }
     ]
   },
   lyric: {
@@ -689,7 +689,7 @@ function openPreview(key) {
   pvDesc.textContent = p.desc;
   pvFeatures.innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
   pvActions.innerHTML = p.links
-    .map(l => `<a class="app-link${l.primary ? ' primary' : ''}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`)
+    .map(l => `<a class="app-link${l.primary ? ' primary' : ''}" href="${l.url}"${l.download ? ` download="${l.download}"` : ' target="_blank" rel="noopener"'}>${l.label}</a>`)
     .join('');
 
   if (p.video) {
